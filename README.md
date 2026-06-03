@@ -60,12 +60,6 @@ Key questions:
 
 ---
 
-## 🖼️ Screenshots / Visuals
-
-
-
----
-
 ## ▶️ How to Run
 
 ```bash
