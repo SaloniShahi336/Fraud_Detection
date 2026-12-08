@@ -13,5 +13,7 @@ __pycache__/
 .pytest_cache/
 *_log.txt
 
-# Trained model files are large; rebuild them with src/train.py
-models/*.joblib
+# Only the deployed model is committed (tree weights, column names, medians; no data rows).
+# Anything else in models/ is rebuilt with src/train.py.
+models/*
+!models/fraud_model.joblib
