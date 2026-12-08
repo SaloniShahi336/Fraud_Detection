@@ -27,3 +27,32 @@ jobs:
 
       - name: Run tests
         run: pytest -q
+
+  docker:
+    # Builds the real image and checks the API inside it answers correctly.
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Build the image
+        run: docker build -t fraud-api .
+
+      - name: Start the container
+        run: docker run -d --name fraud-api -p 8000:8000 fraud-api
+
+      - name: Wait for /health
+        run: |
+          for i in $(seq 1 30); do
+            curl -fs http://localhost:8000/health && echo && exit 0
+            sleep 2
+          done
+          echo "API did not start"; exit 1
+
+      - name: Smoke test /predict
+        run: bash scripts/smoke_test.sh http://localhost:8000
+
+      - name: Show container logs
+        if: always()
+        run: docker logs fraud-api || true
