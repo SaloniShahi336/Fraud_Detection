@@ -1,7 +1,4 @@
-pandas>=2.2
-numpy>=1.26
-scikit-learn>=1.5
-xgboost>=2.1
+-r requirements-api.txt
 imbalanced-learn>=0.12
 matplotlib>=3.8
 seaborn>=0.13

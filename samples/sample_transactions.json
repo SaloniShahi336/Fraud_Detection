@@ -1,84 +1,260 @@
 {
-  "note": "Made-up transactions for the demo. Every value was invented by hand; none are copied from the Kaggle IEEE-CIS data. Column names match the dataset so the model can score them. Fields left out are filled with training medians by src/features.py. null means 'not provided'.",
+  "note": "Made-up transactions for the demo. Every value was invented by hand; none are copied from the Kaggle IEEE-CIS data. Each 'request' is a ready-to-send /predict body. Column names match the dataset so the model can score them. Fields left out are filled with training medians by src/features.py. null means 'not provided'.",
   "transactions": [
     {
       "id": "demo-01",
       "label": "Everyday debit purchase",
-      "features": {
-        "TransactionAmt": 42.5, "ProductCD": "W", "card4": "visa", "card6": "debit",
-        "P_emaildomain": "yahoo.com", "C1": 1, "C2": 1, "C4": 0, "C8": 0, "C11": 1, "C14": 1,
-        "D2": 180, "D3": 12, "D15": 210, "M4": "M0", "M5": "F", "M6": "T",
-        "V70": 0, "V91": 0, "V95": 0, "V133": 0, "V283": 1, "V308": 0, "V317": 0
+      "request": {
+        "TransactionAmt": 42.5,
+        "ProductCD": "W",
+        "card4": "visa",
+        "card6": "debit",
+        "P_emaildomain": "yahoo.com",
+        "C1": 1,
+        "C2": 1,
+        "C4": 0,
+        "C8": 0,
+        "C11": 1,
+        "C14": 1,
+        "D2": 180,
+        "D3": 12,
+        "D15": 210,
+        "M4": "M0",
+        "M5": "F",
+        "M6": "T",
+        "other_features": {
+          "V70": 0,
+          "V91": 0,
+          "V95": 0,
+          "V133": 0,
+          "V283": 1,
+          "V308": 0,
+          "V317": 0
+        }
       }
     },
     {
       "id": "demo-02",
       "label": "Grocery-sized purchase on a long-held card",
-      "features": {
-        "TransactionAmt": 87.99, "ProductCD": "W", "card4": "mastercard", "card6": "debit",
-        "P_emaildomain": "gmail.com", "C1": 2, "C2": 2, "C4": 0, "C8": 0, "C11": 1, "C14": 2,
-        "D2": 420, "D3": 30, "D15": 450, "M4": "M0", "M5": "T", "M6": "F",
-        "V70": 1, "V91": 1, "V95": 0, "V133": 0, "V283": 1, "V308": 0, "V317": 0
+      "request": {
+        "TransactionAmt": 87.99,
+        "ProductCD": "W",
+        "card4": "mastercard",
+        "card6": "debit",
+        "P_emaildomain": "gmail.com",
+        "C1": 2,
+        "C2": 2,
+        "C4": 0,
+        "C8": 0,
+        "C11": 1,
+        "C14": 2,
+        "D2": 420,
+        "D3": 30,
+        "D15": 450,
+        "M4": "M0",
+        "M5": "T",
+        "M6": "F",
+        "other_features": {
+          "V70": 1,
+          "V91": 1,
+          "V95": 0,
+          "V133": 0,
+          "V283": 1,
+          "V308": 0,
+          "V317": 0
+        }
       }
     },
     {
       "id": "demo-03",
       "label": "Large electronics order, established customer",
-      "features": {
-        "TransactionAmt": 649.0, "ProductCD": "W", "card4": "visa", "card6": "credit",
-        "P_emaildomain": "comcast.net", "C1": 3, "C2": 3, "C4": 0, "C8": 0, "C11": 2, "C14": 2,
-        "D2": 300, "D3": 45, "D15": 380, "M4": "M0", "M5": "F", "M6": "T",
-        "V70": 1, "V91": 1, "V95": 0, "V133": 0, "V283": 1, "V308": 150, "V317": 75
+      "request": {
+        "TransactionAmt": 649.0,
+        "ProductCD": "W",
+        "card4": "visa",
+        "card6": "credit",
+        "P_emaildomain": "comcast.net",
+        "C1": 3,
+        "C2": 3,
+        "C4": 0,
+        "C8": 0,
+        "C11": 2,
+        "C14": 2,
+        "D2": 300,
+        "D3": 45,
+        "D15": 380,
+        "M4": "M0",
+        "M5": "F",
+        "M6": "T",
+        "other_features": {
+          "V70": 1,
+          "V91": 1,
+          "V95": 0,
+          "V133": 0,
+          "V283": 1,
+          "V308": 150,
+          "V317": 75
+        }
       }
     },
     {
       "id": "demo-04",
       "label": "Mid-size purchase, a few unusual signals",
-      "features": {
-        "TransactionAmt": 210.0, "ProductCD": "R", "card4": "visa", "card6": "credit",
-        "P_emaildomain": "hotmail.com", "C1": 2, "C2": 3, "C4": 1, "C8": 1, "C11": 2, "C14": 1,
-        "D2": 60, "D3": 3, "D15": 40, "M4": "M1", "M5": null, "M6": null,
-        "V70": 0, "V91": 0, "V95": 1, "V133": 0, "V283": 2, "V308": 90, "V317": 60
+      "request": {
+        "TransactionAmt": 210.0,
+        "ProductCD": "R",
+        "card4": "visa",
+        "card6": "credit",
+        "P_emaildomain": "hotmail.com",
+        "C1": 2,
+        "C2": 3,
+        "C4": 1,
+        "C8": 1,
+        "C11": 2,
+        "C14": 1,
+        "D2": 60,
+        "D3": 3,
+        "D15": 40,
+        "M4": "M1",
+        "M5": null,
+        "M6": null,
+        "other_features": {
+          "V70": 0,
+          "V91": 0,
+          "V95": 1,
+          "V133": 0,
+          "V283": 2,
+          "V308": 90,
+          "V317": 60
+        }
       }
     },
     {
       "id": "demo-05",
       "label": "Digital product bought from a brand new account",
-      "features": {
-        "TransactionAmt": 25.0, "ProductCD": "C", "card4": "mastercard", "card6": "credit",
-        "P_emaildomain": "hotmail.com", "C1": 4, "C2": 5, "C4": 3, "C8": 4, "C11": 3, "C14": 2,
-        "D2": null, "D3": 0, "D15": 0, "M4": "M2", "M5": null, "M6": null,
-        "V70": 0, "V91": 0, "V95": 0, "V133": 0, "V283": 1, "V308": 0, "V317": 0
+      "request": {
+        "TransactionAmt": 25.0,
+        "ProductCD": "C",
+        "card4": "mastercard",
+        "card6": "credit",
+        "P_emaildomain": "hotmail.com",
+        "C1": 4,
+        "C2": 5,
+        "C4": 3,
+        "C8": 4,
+        "C11": 3,
+        "C14": 2,
+        "D2": null,
+        "D3": 0,
+        "D15": 0,
+        "M4": "M2",
+        "M5": null,
+        "M6": null,
+        "other_features": {
+          "V70": 0,
+          "V91": 0,
+          "V95": 0,
+          "V133": 0,
+          "V283": 1,
+          "V308": 0,
+          "V317": 0
+        }
       }
     },
     {
       "id": "demo-06",
       "label": "Small test charge, card linked to many addresses",
-      "features": {
-        "TransactionAmt": 4.99, "ProductCD": "C", "card4": "mastercard", "card6": "credit",
-        "P_emaildomain": "gmail.com", "C1": 12, "C2": 15, "C4": 8, "C8": 10, "C11": 9, "C14": 2,
-        "D2": 1, "D3": 0, "D15": 0, "M4": "M2", "M5": null, "M6": null,
-        "V70": 0, "V91": 0, "V95": 2, "V133": 0, "V283": 3, "V308": 0, "V317": 0
+      "request": {
+        "TransactionAmt": 4.99,
+        "ProductCD": "C",
+        "card4": "mastercard",
+        "card6": "credit",
+        "P_emaildomain": "gmail.com",
+        "C1": 12,
+        "C2": 15,
+        "C4": 8,
+        "C8": 10,
+        "C11": 9,
+        "C14": 2,
+        "D2": 1,
+        "D3": 0,
+        "D15": 0,
+        "M4": "M2",
+        "M5": null,
+        "M6": null,
+        "other_features": {
+          "V70": 0,
+          "V91": 0,
+          "V95": 2,
+          "V133": 0,
+          "V283": 3,
+          "V308": 0,
+          "V317": 0
+        }
       }
     },
     {
       "id": "demo-07",
       "label": "Rapid repeat purchases across many linked cards",
-      "features": {
-        "TransactionAmt": 150.0, "ProductCD": "C", "card4": "visa", "card6": "credit",
-        "P_emaildomain": "gmail.com", "C1": 45, "C2": 60, "C4": 20, "C8": 25, "C11": 30, "C14": 6,
-        "D2": 2, "D3": 0, "D15": 1, "M4": "M2", "M5": null, "M6": null,
-        "V70": 0, "V91": 0, "V95": 3, "V133": 400, "V283": 5, "V308": 700, "V317": 600
+      "request": {
+        "TransactionAmt": 150.0,
+        "ProductCD": "C",
+        "card4": "visa",
+        "card6": "credit",
+        "P_emaildomain": "gmail.com",
+        "C1": 45,
+        "C2": 60,
+        "C4": 20,
+        "C8": 25,
+        "C11": 30,
+        "C14": 6,
+        "D2": 2,
+        "D3": 0,
+        "D15": 1,
+        "M4": "M2",
+        "M5": null,
+        "M6": null,
+        "other_features": {
+          "V70": 0,
+          "V91": 0,
+          "V95": 3,
+          "V133": 400,
+          "V283": 5,
+          "V308": 700,
+          "V317": 600
+        }
       }
     },
     {
       "id": "demo-08",
       "label": "High-value purchase on a card first seen today",
-      "features": {
-        "TransactionAmt": 1250.0, "ProductCD": "H", "card4": "discover", "card6": "credit",
-        "P_emaildomain": "anonymous.com", "C1": 8, "C2": 10, "C4": 6, "C8": 9, "C11": 7, "C14": 3,
-        "D2": 0, "D3": 0, "D15": 0, "M4": "M2", "M5": null, "M6": null,
-        "V70": 0, "V91": 0, "V95": 4, "V133": 1500, "V283": 8, "V308": 1600, "V317": 1500
+      "request": {
+        "TransactionAmt": 1250.0,
+        "ProductCD": "H",
+        "card4": "discover",
+        "card6": "credit",
+        "P_emaildomain": "anonymous.com",
+        "C1": 8,
+        "C2": 10,
+        "C4": 6,
+        "C8": 9,
+        "C11": 7,
+        "C14": 3,
+        "D2": 0,
+        "D3": 0,
+        "D15": 0,
+        "M4": "M2",
+        "M5": null,
+        "M6": null,
+        "other_features": {
+          "V70": 0,
+          "V91": 0,
+          "V95": 4,
+          "V133": 1500,
+          "V283": 8,
+          "V308": 1600,
+          "V317": 1500
+        }
       }
     }
   ]
