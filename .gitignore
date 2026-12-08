@@ -1,0 +1,17 @@
+# Kaggle IEEE-CIS data: competition rules limit redistribution. Never commit it.
+data/
+*.csv
+!samples/*.csv
+
+# Local experiment tracking and environments
+mlruns/
+mlartifacts/
+mlflow.db
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*_log.txt
+
+# Trained model files are large; rebuild them with src/train.py
+models/*.joblib
