@@ -1,0 +1,4 @@
+# For running tests locally and in CI. Needs no data and no trained model.
+-r requirements-api.txt
+pytest>=8.0
+httpx>=0.27
