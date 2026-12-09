@@ -17,3 +17,6 @@ __pycache__/
 # Anything else in models/ is rebuilt with src/train.py.
 models/*
 !models/fraud_model.joblib
+
+# Hugging Face Space build folder
+build/

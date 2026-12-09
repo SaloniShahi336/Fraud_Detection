@@ -56,3 +56,64 @@ jobs:
       - name: Show container logs
         if: always()
         run: docker logs fraud-api || true
+
+      - name: Build the Hugging Face Space image (API + Streamlit)
+        run: |
+          bash scripts/build_space.sh build/space
+          docker build -t fraud-space build/space
+
+      - name: Start the Space container and wait for Streamlit
+        run: |
+          docker run -d --name fraud-space -p 7860:7860 fraud-space
+          for i in $(seq 1 60); do
+            if curl -fs http://localhost:7860/_stcore/health; then
+              echo; docker exec fraud-space curl -fs http://127.0.0.1:8000/health && echo && exit 0
+            fi
+            sleep 2
+          done
+          echo "Space container did not start"; exit 1
+
+      - name: Show Space container logs
+        if: always()
+        run: docker logs fraud-space || true
+
+  deploy:
+    # Uploads the Space folder to Hugging Face after tests and Docker checks pass on main.
+    # Skipped until the HF_TOKEN secret and HF_SPACE variable are set in the GitHub repo.
+    runs-on: ubuntu-latest
+    needs: [test, docker]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_SPACE: ${{ vars.HF_SPACE }}
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Skip if Hugging Face is not configured
+        if: env.HF_TOKEN == '' || env.HF_SPACE == ''
+        run: echo "HF_TOKEN secret or HF_SPACE variable not set; skipping deploy."
+
+      - name: Set up Python
+        if: env.HF_TOKEN != '' && env.HF_SPACE != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Upload to the Hugging Face Space
+        if: env.HF_TOKEN != '' && env.HF_SPACE != ''
+        run: |
+          pip install "huggingface_hub>=0.34"
+          bash scripts/build_space.sh build/space
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          api.upload_folder(
+              repo_id=os.environ["HF_SPACE"],
+              repo_type="space",
+              folder_path="build/space",
+              commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub Actions",
+          )
+          print(f"Deployed to https://huggingface.co/spaces/{os.environ['HF_SPACE']}")
+          PY

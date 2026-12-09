@@ -19,6 +19,12 @@ def test_health(client):
     assert body["n_features"] > 0
 
 
+def test_model_info(client):
+    r = client.get("/model-info")
+    assert r.status_code == 200
+    assert r.json()["threshold"] == FAKE_THRESHOLD
+
+
 def test_predict_response_shape(client):
     r = client.post("/predict", json={"TransactionAmt": 42.5, "ProductCD": "W", "C1": 1})
     assert r.status_code == 200

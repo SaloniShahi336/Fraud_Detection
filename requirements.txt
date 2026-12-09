@@ -1,4 +1,5 @@
 -r requirements-api.txt
+-r requirements-demo.txt
 imbalanced-learn>=0.12
 matplotlib>=3.8
 seaborn>=0.13

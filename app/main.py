@@ -13,7 +13,7 @@ import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 
-from app.schemas import Health, Prediction, Transaction
+from app.schemas import Health, ModelInfo, Prediction, Transaction
 from src.features import severity_tier, transform
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,6 +64,25 @@ def health() -> Health:
     b = state["bundle"]
     return Health(status="ok", model_version=state["version"],
                   threshold=round(b["threshold"], 4), n_features=len(b["prep"]["features"]))
+
+
+@app.get("/model-info", response_model=ModelInfo)
+def model_info() -> ModelInfo:
+    """Held-out test metrics saved with the model at training time."""
+    b = state["bundle"]
+    m = b["metrics"]
+    at_t = m.get("test_at_threshold", {})
+    return ModelInfo(
+        model_version=state["version"],
+        split=m.get("split", "unknown"),
+        threshold=round(b["threshold"], 4),
+        test_rows=m.get("rows", {}).get("test", 0),
+        test_roc_auc=round(m.get("test_roc_auc", 0.0), 4),
+        test_pr_auc=round(m.get("test_pr_auc", 0.0), 4),
+        test_precision=round(at_t.get("precision", 0.0), 4),
+        test_recall=round(at_t.get("recall", 0.0), 4),
+        recall_by_tier={t: round(d["recall"], 4) for t, d in m.get("test_by_tier", {}).items()},
+    )
 
 
 @app.post("/predict", response_model=Prediction)

@@ -63,3 +63,15 @@ class Health(BaseModel):
     model_version: str
     threshold: float
     n_features: int
+
+
+class ModelInfo(BaseModel):
+    model_version: str
+    split: str
+    threshold: float
+    test_rows: int
+    test_roc_auc: float
+    test_pr_auc: float
+    test_precision: float
+    test_recall: float
+    recall_by_tier: dict[str, float]
