@@ -1,16 +1,24 @@
 """Streamlit demo: pick or edit a made-up transaction and score it with the FastAPI service.
 
-Run locally (two terminals, from the repo root):
-    .venv\\Scripts\\uvicorn app.main:app --port 8000
-    .venv\\Scripts\\streamlit run demo/streamlit_app.py
+Two ways to run (from the repo root):
+  * One process (used on Streamlit Community Cloud): the page runs the FastAPI app in-process.
+        .venv\\Scripts\\streamlit run demo/streamlit_app.py
+  * Two processes (used in Docker): set API_URL and the page calls the API over HTTP.
+        .venv\\Scripts\\uvicorn app.main:app --port 8000
+        $env:API_URL="http://127.0.0.1:8000"; .venv\\Scripts\\streamlit run demo/streamlit_app.py
 """
 import json
 import os
+import sys
+from pathlib import Path
 
 import requests
 import streamlit as st
 
-API_URL = os.environ.get("API_URL", "http://127.0.0.1:8000").rstrip("/")
+# Let `import app` and `import src` work when Streamlit runs this file from demo/.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+API_URL = (os.environ.get("API_URL") or "").rstrip("/")  # empty = run the API in-process
 REPO_URL = "https://github.com/SaloniShahi336/Fraud_Detection"
 
 st.set_page_config(page_title="Fraud Risk Scoring Demo", page_icon="🛡️", layout="wide")
@@ -47,15 +55,32 @@ CHOICES = {
 NOT_GIVEN = "(not provided)"
 
 
+@st.cache_resource
+def in_process_api():
+    """Start the real FastAPI app inside this process (loads the model once)."""
+    from fastapi.testclient import TestClient
+
+    from app.main import app as api_app
+    client = TestClient(api_app)
+    client.__enter__()  # runs the app's startup, which loads the model
+    return client
+
+
+def call(method: str, path: str, body: dict | None = None):
+    if API_URL:
+        return requests.request(method, f"{API_URL}{path}", json=body, timeout=15)
+    return in_process_api().request(method, path, json=body)
+
+
 @st.cache_data(ttl=600)
 def get_json(path: str) -> dict:
-    r = requests.get(f"{API_URL}{path}", timeout=10)
+    r = call("GET", path)
     r.raise_for_status()
     return r.json()
 
 
 def predict(body: dict) -> tuple[int, dict]:
-    r = requests.post(f"{API_URL}/predict", json=body, timeout=15)
+    r = call("POST", "/predict", body)
     return r.status_code, r.json()
 
 
@@ -89,6 +114,7 @@ with st.sidebar:
         st.table({"Tier": list(info["recall_by_tier"]),
                   "Recall": [f"{v:.1%}" for v in info["recall_by_tier"].values()]})
     st.divider()
+    st.caption("API mode: " + ("separate FastAPI server" if API_URL else "FastAPI app running in-process"))
     st.markdown(f"[Source code on GitHub]({REPO_URL})")
     st.caption("Sample transactions are made up. No rows from the Kaggle dataset are shown.")
 
